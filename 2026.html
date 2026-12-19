@@ -285,8 +285,8 @@
     <h1>Kütahya Küçükler Satranç İl Birinciliği</h1>
     <p>19–20 Aralık 2026 • Chess-Results Turnuva Sonuç ve Eşlendirme Bağlantıları</p>
     <div class="stats">
-      <span class="stat-item">10 Turnuva</span>
-      <span class="stat-item">137 Sporcu</span>
+      <span class="stat-item">11 Turnuva</span>
+      <span class="stat-item">133 Sporcu</span>
       <span class="stat-item">Tempo: 45+30</span>
     </div>
   </header>
@@ -294,9 +294,9 @@
   <main class="container">
     <section class="controls" aria-label="Filtreleme seçenekleri">
       <div class="filters">
-        <button class="filter-btn active" data-filter="all">Tümü (10)</button>
+        <button class="filter-btn active" data-filter="all">Tümü (11)</button>
         <button class="filter-btn" data-filter="genel">Genel (6)</button>
-        <button class="filter-btn" data-filter="kizlar">Kızlar (4)</button>
+        <button class="filter-btn" data-filter="kizlar">Kızlar (5)</button>
       </div>
       <div class="right-controls">
         <input
@@ -337,7 +337,22 @@
         rd: 5,
         players: 6,
         director: "Murat Arapoğlu",
-        arbiter: "milenna",
+        arbiter: "Milenna",
+        location: ""
+      },
+      {
+        id: "1569611",
+        server: "s2",
+        age: "7 Yaş",
+        category: "kizlar",
+        categoryLabel: "Kızlar",
+        title: "Küçükler 7 Yaş Kızlar İl Birinciliği",
+        dates: "19.12.2026 – 20.12.2026",
+        timeControl: "45+30",
+        rd: 5,
+        players: 5,
+        director: "",
+        arbiter: "Milenna",
         location: ""
       },
       {
@@ -351,7 +366,7 @@
         rd: 1,
         players: 25,
         director: "Murat Arapoğlu",
-        arbiter: "milenna",
+        arbiter: "Milenna",
         location: "gsim"
       },
       {
@@ -377,7 +392,7 @@
         dates: "19.12.2026",
         timeControl: "45+30",
         rd: 1,
-        players: 20,
+        players: 16,
         director: "",
         arbiter: "Milenna",
         location: ""
@@ -418,7 +433,7 @@
         title: "Kütahya Küçükler 11 Yaş Genel İl Birinciliği",
         dates: "19.12.2026",
         timeControl: "45+30",
-        rd: 0,
+        rd: 1,
         players: 12,
         director: "",
         arbiter: "Milenna",
@@ -446,8 +461,8 @@
         title: "Kütahya Küçükler 12 Yaş Genel İl Birinciliği",
         dates: "19.12.2026",
         timeControl: "45+30",
-        rd: 0,
-        players: 11,
+        rd: 5,
+        players: 6,
         director: "",
         arbiter: "Milenna Babacan",
         location: ""
@@ -476,9 +491,10 @@
 
     let activeFilter = "all";
 
-    function buildUrl(id) {
+    function buildUrl(t) {
       const lan = langToggle.checked ? 8 : 1;
-      return `https://s3.chess-results.com/tnr${id}.aspx?lan=${lan}`;
+      const server = t.server || "s3";
+      return `https://${server}.chess-results.com/tnr${t.id}.aspx?lan=${lan}`;
     }
 
     function render() {
@@ -523,7 +539,7 @@
               ${extraRows.join("")}
             </ul>
           </div>
-          <a class="btn-link" href="${buildUrl(t.id)}" target="_blank" rel="noopener noreferrer">
+          <a class="btn-link" href="${buildUrl(t)}" target="_blank" rel="noopener noreferrer">
             Sonuçları Gör (ID: ${t.id}) ↗
           </a>
         `;
@@ -548,4 +564,3 @@
   </script>
 </body>
 </html>
-
