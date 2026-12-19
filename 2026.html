@@ -118,13 +118,6 @@
       border-color: var(--primary);
     }
 
-    .right-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.85rem;
-    }
-
     .search-input {
       padding: 0.45rem 0.8rem;
       border: 1px solid var(--border);
@@ -136,16 +129,6 @@
 
     .search-input:focus {
       border-color: var(--primary-light);
-    }
-
-    .lang-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-      cursor: pointer;
-      user-select: none;
     }
 
     .grid {
@@ -298,19 +281,13 @@
         <button class="filter-btn" data-filter="genel">Genel (6)</button>
         <button class="filter-btn" data-filter="kizlar">Kızlar (5)</button>
       </div>
-      <div class="right-controls">
-        <input
-          type="search"
-          id="searchBox"
-          class="search-input"
-          placeholder="Kategori ara (örn: 9 yaş, kızlar)..."
-          aria-label="Kategori ara"
-        />
-        <label class="lang-toggle">
-          <input type="checkbox" id="turkishLangToggle" />
-          Türkçe arayüzle aç (lan=8)
-        </label>
-      </div>
+      <input
+        type="search"
+        id="searchBox"
+        class="search-input"
+        placeholder="Kategori ara (örn: 9 yaş, kızlar)..."
+        aria-label="Kategori ara"
+      />
     </section>
 
     <section class="grid" id="tournamentGrid"></section>
@@ -486,15 +463,13 @@
     const grid = document.getElementById("tournamentGrid");
     const emptyMsg = document.getElementById("emptyMsg");
     const searchBox = document.getElementById("searchBox");
-    const langToggle = document.getElementById("turkishLangToggle");
     const filterButtons = document.querySelectorAll(".filter-btn");
 
     let activeFilter = "all";
 
     function buildUrl(t) {
-      const lan = langToggle.checked ? 8 : 1;
       const server = t.server || "s3";
-      return `https://${server}.chess-results.com/tnr${t.id}.aspx?lan=${lan}`;
+      return `https://${server}.chess-results.com/tnr${t.id}.aspx?lan=8`;
     }
 
     function render() {
@@ -558,7 +533,6 @@
     });
 
     searchBox.addEventListener("input", render);
-    langToggle.addEventListener("change", render);
 
     render();
   </script>
