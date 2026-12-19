@@ -80,7 +80,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 1rem;
       margin-bottom: 1.5rem;
       background: var(--surface);
@@ -93,6 +93,7 @@
     .filters {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 0.5rem;
     }
 
@@ -116,19 +117,6 @@
       background: var(--primary);
       color: #ffffff;
       border-color: var(--primary);
-    }
-
-    .search-input {
-      padding: 0.45rem 0.8rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.9rem;
-      min-width: 200px;
-      outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--primary-light);
     }
 
     .grid {
@@ -229,14 +217,6 @@
       background: var(--primary-light);
     }
 
-    .empty-msg {
-      display: none;
-      text-align: center;
-      padding: 2.5rem 1rem;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
     footer {
       max-width: 1080px;
       margin: 2.25rem auto 0;
@@ -277,17 +257,9 @@
         <button class="filter-btn" data-filter="genel">Genel (6)</button>
         <button class="filter-btn" data-filter="kizlar">Kızlar (6)</button>
       </div>
-      <input
-        type="search"
-        id="searchBox"
-        class="search-input"
-        placeholder="Kategori ara (örn: 9 yaş, kızlar)..."
-        aria-label="Kategori ara"
-      />
     </section>
 
     <section class="grid" id="tournamentGrid"></section>
-    <p class="empty-msg" id="emptyMsg">Arama kriterine uygun turnuva bulunamadı.</p>
   </main>
 
   <footer>
@@ -411,8 +383,6 @@
     ];
 
     const grid = document.getElementById("tournamentGrid");
-    const emptyMsg = document.getElementById("emptyMsg");
-    const searchBox = document.getElementById("searchBox");
     const filterButtons = document.querySelectorAll(".filter-btn");
 
     let activeFilter = "all";
@@ -423,22 +393,11 @@
     }
 
     function render() {
-      const query = searchBox.value.trim().toLocaleLowerCase("tr-TR");
       const filtered = tournaments.filter((t) => {
-        const matchesFilter = activeFilter === "all" || t.category === activeFilter;
-        const searchable = `${t.age} ${t.categoryLabel} ${t.title} ${t.id}`.toLocaleLowerCase("tr-TR");
-        const matchesSearch = !query || searchable.includes(query);
-        return matchesFilter && matchesSearch;
+        return activeFilter === "all" || t.category === activeFilter;
       });
 
       grid.innerHTML = "";
-
-      if (filtered.length === 0) {
-        emptyMsg.style.display = "block";
-        return;
-      }
-
-      emptyMsg.style.display = "none";
 
       filtered.forEach((t) => {
         const card = document.createElement("article");
@@ -473,8 +432,6 @@
         render();
       });
     });
-
-    searchBox.addEventListener("input", render);
 
     render();
   </script>
