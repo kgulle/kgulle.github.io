@@ -211,10 +211,6 @@
       font-weight: 600;
     }
 
-    .meta .full {
-      grid-column: 1 / -1;
-    }
-
     .btn-link {
       display: inline-block;
       text-align: center;
@@ -309,13 +305,8 @@
         category: "genel",
         categoryLabel: "Genel",
         title: "Kütahya Küçükler 7 Yaş Genel İl Birinciliği",
-        dates: "19.12.2026 – 20.12.2026",
         timeControl: "45+30",
-        rd: 5,
-        players: 6,
-        director: "Murat Arapoğlu",
-        arbiter: "Milenna",
-        location: ""
+        players: 6
       },
       {
         id: "1569611",
@@ -324,13 +315,8 @@
         category: "kizlar",
         categoryLabel: "Kızlar",
         title: "Küçükler 7 Yaş Kızlar İl Birinciliği",
-        dates: "19.12.2026 – 20.12.2026",
         timeControl: "45+30",
-        rd: 5,
-        players: 5,
-        director: "",
-        arbiter: "Milenna",
-        location: ""
+        players: 5
       },
       {
         id: "1569614",
@@ -338,13 +324,8 @@
         category: "genel",
         categoryLabel: "Genel",
         title: "Kütahya Küçükler 8 Yaş Genel İl Birinciliği",
-        dates: "19.12.2026",
         timeControl: "45+30",
-        rd: 1,
-        players: 25,
-        director: "Murat Arapoğlu",
-        arbiter: "Milenna",
-        location: "gsim"
+        players: 25
       },
       {
         id: "1569616",
@@ -352,13 +333,8 @@
         category: "kizlar",
         categoryLabel: "Kızlar",
         title: "Kütahya Küçükler 8 Yaş Kızlar İl Birinciliği",
-        dates: "—",
         timeControl: "—",
-        rd: 1,
-        players: 8,
-        director: "",
-        arbiter: "",
-        location: ""
+        players: 8
       },
       {
         id: "1569618",
@@ -366,13 +342,8 @@
         category: "genel",
         categoryLabel: "Genel",
         title: "Kütahya Küçükler 9 Yaş Genel İl Birinciliği",
-        dates: "19.12.2026 – 20.12.2026",
         timeControl: "45+30",
-        rd: 1,
-        players: 26,
-        director: "",
-        arbiter: "Milenna",
-        location: ""
+        players: 26
       },
       {
         id: "1569635",
@@ -380,13 +351,8 @@
         category: "kizlar",
         categoryLabel: "Kızlar",
         title: "Kütahya Küçükler 9 Yaş Kızlar İl Birinciliği",
-        dates: "19.12.2026",
         timeControl: "45+30",
-        rd: 1,
-        players: 16,
-        director: "",
-        arbiter: "Milenna",
-        location: ""
+        players: 16
       },
       {
         id: "1569632",
@@ -394,13 +360,8 @@
         category: "genel",
         categoryLabel: "Genel",
         title: "Kütahya Küçükler 10 Yaş Genel İl Birinciliği",
-        dates: "19.12.2026",
         timeControl: "45+30",
-        rd: 1,
-        players: 17,
-        director: "",
-        arbiter: "Milenna",
-        location: ""
+        players: 17
       },
       {
         id: "1569631",
@@ -408,13 +369,8 @@
         category: "kizlar",
         categoryLabel: "Kızlar",
         title: "Kütahya Küçükler 10 Yaş Kızlar İl Birinciliği",
-        dates: "19.12.2026",
         timeControl: "45+30",
-        rd: 1,
-        players: 9,
-        director: "Murat Arapoğlu",
-        arbiter: "Milenna",
-        location: ""
+        players: 9
       },
       {
         id: "1569629",
@@ -422,13 +378,8 @@
         category: "genel",
         categoryLabel: "Genel",
         title: "Kütahya Küçükler 11 Yaş Genel İl Birinciliği",
-        dates: "19.12.2026",
         timeControl: "45+30",
-        rd: 1,
-        players: 12,
-        director: "",
-        arbiter: "Milenna",
-        location: ""
+        players: 12
       },
       {
         id: "1569628",
@@ -436,13 +387,8 @@
         category: "kizlar",
         categoryLabel: "Kızlar",
         title: "Kütahya Küçükler 11 Yaş Kızlar İl Birinciliği",
-        dates: "19.12.2026 – 20.12.2026",
         timeControl: "45+30",
-        rd: 5,
-        players: 6,
-        director: "",
-        arbiter: "Milenna Babacan",
-        location: ""
+        players: 6
       },
       {
         id: "1569626",
@@ -450,13 +396,8 @@
         category: "genel",
         categoryLabel: "Genel",
         title: "Kütahya Küçükler 12 Yaş Genel İl Birinciliği",
-        dates: "19.12.2026",
         timeControl: "45+30",
-        rd: 5,
-        players: 6,
-        director: "",
-        arbiter: "Milenna Babacan",
-        location: ""
+        players: 6
       },
       {
         id: "1569625",
@@ -464,13 +405,8 @@
         category: "kizlar",
         categoryLabel: "Kızlar",
         title: "Kütahya Küçükler 12 Yaş Kızlar İl Birinciliği",
-        dates: "19.12.2026 – 20.12.2026",
         timeControl: "45+30",
-        rd: 5,
-        players: 5,
-        director: "",
-        arbiter: "Milenna",
-        location: ""
+        players: 5
       }
     ];
 
@@ -490,7 +426,7 @@
       const query = searchBox.value.trim().toLocaleLowerCase("tr-TR");
       const filtered = tournaments.filter((t) => {
         const matchesFilter = activeFilter === "all" || t.category === activeFilter;
-        const searchable = `${t.age} ${t.categoryLabel} ${t.title} ${t.id} ${t.arbiter} ${t.director}`.toLocaleLowerCase("tr-TR");
+        const searchable = `${t.age} ${t.categoryLabel} ${t.title} ${t.id}`.toLocaleLowerCase("tr-TR");
         const matchesSearch = !query || searchable.includes(query);
         return matchesFilter && matchesSearch;
       });
@@ -508,11 +444,6 @@
         const card = document.createElement("article");
         card.className = "card";
 
-        const extraRows = [];
-        if (t.director) extraRows.push(`<li class="full">Direktör: <strong>${t.director}</strong></li>`);
-        if (t.arbiter) extraRows.push(`<li class="full">Başhakem: <strong>${t.arbiter}</strong></li>`);
-        if (t.location) extraRows.push(`<li class="full">Yer: <strong>${t.location}</strong></li>`);
-
         card.innerHTML = `
           <div>
             <div class="card-top">
@@ -521,11 +452,8 @@
             </div>
             <h2>${t.title}</h2>
             <ul class="meta">
-              <li>Tarih: <strong>${t.dates}</strong></li>
               <li>Tempo: <strong>${t.timeControl}</strong></li>
               <li>Sporcu: <strong>${t.players}</strong></li>
-              <li>Tur (Rd.): <strong>${t.rd}</strong></li>
-              ${extraRows.join("")}
             </ul>
           </div>
           <a class="btn-link" href="${buildUrl(t)}" target="_blank" rel="noopener noreferrer">
