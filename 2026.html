@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kütahya Küçükler Satranç İl Birinciliği | Turnuva Bağlantıları</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --primary: #1b2a4a;
+      --primary-light: #2b416e;
+      --accent: #c59b27;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --genel-bg: #e0f2fe;
+      --genel-text: #0369a1;
+      --kizlar-bg: #fce7f3;
+      --kizlar-text: #be185d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 3rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      padding: 2.5rem 1.25rem 2.25rem;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    header h1 {
+      font-size: clamp(1.45rem, 3.5vw, 2.1rem);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      margin-top: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .stat-item {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 0;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      background: var(--surface);
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary-light);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .right-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .search-input {
+      padding: 0.45rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      min-width: 200px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary-light);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+      border-color: #cbd5e1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .age-label {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge.genel {
+      background: var(--genel-bg);
+      color: var(--genel-text);
+    }
+
+    .badge.kizlar {
+      background: var(--kizlar-bg);
+      color: var(--kizlar-text);
+    }
+
+    .card h2 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.9rem;
+    }
+
+    .meta {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem 0.75rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .meta .full {
+      grid-column: 1 / -1;
+    }
+
+    .btn-link {
+      display: inline-block;
+      text-align: center;
+      width: 100%;
+      padding: 0.6rem 1rem;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-link:hover {
+      background: var(--primary-light);
+    }
+
+    .empty-msg {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      max-width: 1080px;
+      margin: 2.25rem auto 0;
+      padding: 1rem 1.25rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.83rem;
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Kütahya Küçükler Satranç İl Birinciliği</h1>
+    <p>19–20 Aralık 2026 • Chess-Results Turnuva Sonuç ve Eşlendirme Bağlantıları</p>
+    <div class="stats">
+      <span class="stat-item">10 Turnuva</span>
+      <span class="stat-item">137 Sporcu</span>
+      <span class="stat-item">Tempo: 45+30</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-label="Filtreleme seçenekleri">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Tümü (10)</button>
+        <button class="filter-btn" data-filter="genel">Genel (6)</button>
+        <button class="filter-btn" data-filter="kizlar">Kızlar (4)</button>
+      </div>
+      <div class="right-controls">
+        <input
+          type="search"
+          id="searchBox"
+          class="search-input"
+          placeholder="Kategori ara (örn: 9 yaş, kızlar)..."
+          aria-label="Kategori ara"
+        />
+        <label class="lang-toggle">
+          <input type="checkbox" id="turkishLangToggle" />
+          Türkçe arayüzle aç (lan=8)
+        </label>
+      </div>
+    </section>
+
+    <section class="grid" id="tournamentGrid"></section>
+    <p class="empty-msg" id="emptyMsg">Arama kriterine uygun turnuva bulunamadı.</p>
+  </main>
+
+  <footer>
+    <p>
+      Kaynak: <a href="https://s3.chess-results.com/turniersuche.aspx?SNode=S0" target="_blank" rel="noopener noreferrer">Chess-Results.com Turnuva Arama</a>
+      • Kayıt tarihi: 19.12.2026 • <a href="https://github.com/kgulle" target="_blank" rel="noopener noreferrer">github.com/kgulle</a>
+    </p>
+  </footer>
+
+  <script>
+    const tournaments = [
+      {
+        id: "1569608",
+        age: "7 Yaş",
+        category: "genel",
+        categoryLabel: "Genel",
+        title: "Kütahya Küçükler 7 Yaş Genel İl Birinciliği",
+        dates: "19.12.2026 – 20.12.2026",
+        timeControl: "45+30",
+        rd: 5,
+        players: 6,
+        director: "Murat Arapoğlu",
+        arbiter: "milenna",
+        location: ""
+      },
+      {
+        id: "1569614",
+        age: "8 Yaş",
+        category: "genel",
+        categoryLabel: "Genel",
+        title: "Kütahya Küçükler 8 Yaş Genel İl Birinciliği",
+        dates: "19.12.2026",
+        timeControl: "45+30",
+        rd: 1,
+        players: 25,
+        director: "Murat Arapoğlu",
+        arbiter: "milenna",
+        location: "gsim"
+      },
+      {
+        id: "1569618",
+        age: "9 Yaş",
+        category: "genel",
+        categoryLabel: "Genel",
+        title: "Kütahya Küçükler 9 Yaş Genel İl Birinciliği",
+        dates: "19.12.2026 – 20.12.2026",
+        timeControl: "45+30",
+        rd: 1,
+        players: 26,
+        director: "",
+        arbiter: "Milenna",
+        location: ""
+      },
+      {
+        id: "1569635",
+        age: "9 Yaş",
+        category: "kizlar",
+        categoryLabel: "Kızlar",
+        title: "Kütahya Küçükler 9 Yaş Kızlar İl Birinciliği",
+        dates: "19.12.2026",
+        timeControl: "45+30",
+        rd: 1,
+        players: 20,
+        director: "",
+        arbiter: "Milenna",
+        location: ""
+      },
+      {
+        id: "1569632",
+        age: "10 Yaş",
+        category: "genel",
+        categoryLabel: "Genel",
+        title: "Kütahya Küçükler 10 Yaş Genel İl Birinciliği",
+        dates: "19.12.2026",
+        timeControl: "45+30",
+        rd: 1,
+        players: 17,
+        director: "",
+        arbiter: "Milenna",
+        location: ""
+      },
+      {
+        id: "1569631",
+        age: "10 Yaş",
+        category: "kizlar",
+        categoryLabel: "Kızlar",
+        title: "Kütahya Küçükler 10 Yaş Kızlar İl Birinciliği",
+        dates: "19.12.2026",
+        timeControl: "45+30",
+        rd: 1,
+        players: 9,
+        director: "Murat Arapoğlu",
+        arbiter: "Milenna",
+        location: ""
+      },
+      {
+        id: "1569629",
+        age: "11 Yaş",
+        category: "genel",
+        categoryLabel: "Genel",
+        title: "Kütahya Küçükler 11 Yaş Genel İl Birinciliği",
+        dates: "19.12.2026",
+        timeControl: "45+30",
+        rd: 0,
+        players: 12,
+        director: "",
+        arbiter: "Milenna",
+        location: ""
+      },
+      {
+        id: "1569628",
+        age: "11 Yaş",
+        category: "kizlar",
+        categoryLabel: "Kızlar",
+        title: "Kütahya Küçükler 11 Yaş Kızlar İl Birinciliği",
+        dates: "19.12.2026 – 20.12.2026",
+        timeControl: "45+30",
+        rd: 5,
+        players: 6,
+        director: "",
+        arbiter: "Milenna Babacan",
+        location: ""
+      },
+      {
+        id: "1569626",
+        age: "12 Yaş",
+        category: "genel",
+        categoryLabel: "Genel",
+        title: "Kütahya Küçükler 12 Yaş Genel İl Birinciliği",
+        dates: "19.12.2026",
+        timeControl: "45+30",
+        rd: 0,
+        players: 11,
+        director: "",
+        arbiter: "Milenna Babacan",
+        location: ""
+      },
+      {
+        id: "1569625",
+        age: "12 Yaş",
+        category: "kizlar",
+        categoryLabel: "Kızlar",
+        title: "Kütahya Küçükler 12 Yaş Kızlar İl Birinciliği",
+        dates: "19.12.2026 – 20.12.2026",
+        timeControl: "45+30",
+        rd: 5,
+        players: 5,
+        director: "",
+        arbiter: "Milenna",
+        location: ""
+      }
+    ];
+
+    const grid = document.getElementById("tournamentGrid");
+    const emptyMsg = document.getElementById("emptyMsg");
+    const searchBox = document.getElementById("searchBox");
+    const langToggle = document.getElementById("turkishLangToggle");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    let activeFilter = "all";
+
+    function buildUrl(id) {
+      const lan = langToggle.checked ? 8 : 1;
+      return `https://s3.chess-results.com/tnr${id}.aspx?lan=${lan}`;
+    }
+
+    function render() {
+      const query = searchBox.value.trim().toLocaleLowerCase("tr-TR");
+      const filtered = tournaments.filter((t) => {
+        const matchesFilter = activeFilter === "all" || t.category === activeFilter;
+        const searchable = `${t.age} ${t.categoryLabel} ${t.title} ${t.id} ${t.arbiter} ${t.director}`.toLocaleLowerCase("tr-TR");
+        const matchesSearch = !query || searchable.includes(query);
+        return matchesFilter && matchesSearch;
+      });
+
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        emptyMsg.style.display = "block";
+        return;
+      }
+
+      emptyMsg.style.display = "none";
+
+      filtered.forEach((t) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const extraRows = [];
+        if (t.director) extraRows.push(`<li class="full">Direktör: <strong>${t.director}</strong></li>`);
+        if (t.arbiter) extraRows.push(`<li class="full">Başhakem: <strong>${t.arbiter}</strong></li>`);
+        if (t.location) extraRows.push(`<li class="full">Yer: <strong>${t.location}</strong></li>`);
+
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="age-label">${t.age}</span>
+              <span class="badge ${t.category}">${t.categoryLabel}</span>
+            </div>
+            <h2>${t.title}</h2>
+            <ul class="meta">
+              <li>Tarih: <strong>${t.dates}</strong></li>
+              <li>Tempo: <strong>${t.timeControl}</strong></li>
+              <li>Sporcu: <strong>${t.players}</strong></li>
+              <li>Tur (Rd.): <strong>${t.rd}</strong></li>
+              ${extraRows.join("")}
+            </ul>
+          </div>
+          <a class="btn-link" href="${buildUrl(t.id)}" target="_blank" rel="noopener noreferrer">
+            Sonuçları Gör (ID: ${t.id}) ↗
+          </a>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    searchBox.addEventListener("input", render);
+    langToggle.addEventListener("change", render);
+
+    render();
+  </script>
+</body>
+</html>
